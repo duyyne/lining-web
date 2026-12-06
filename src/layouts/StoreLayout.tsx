@@ -1,0 +1,13 @@
+import { Header } from "../components/Header";
+import { Outlet } from "react-router";
+
+const StoreLayout = () => {
+  return (
+    <>
+      <Header />
+      <Outlet />
+    </>
+  );
+};
+
+export default StoreLayout;
