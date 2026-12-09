@@ -32,6 +32,10 @@ const ProductCard = ({ product }: ProductCardProps) => {
               Hết hàng
             </span>
           )}
+          {/* Cần backend bổ sung */}
+          {/* <span className="absolute left-0 top-3 bg-brand px-2 py-1 text-sm font-semibold text-white">
+            -23%
+          </span> */}
         </div>
         <h3 className="mt-3 text-sm font-medium group-hover:text-brand">
           {product.name}

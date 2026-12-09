@@ -5,12 +5,13 @@ import { request } from "../api/client";
 import { getImage, getImageError } from "../lib/image";
 import { formatPrice } from "../lib/format";
 import NotFoundPage from "../pages/NotFoundPage";
+import RelatedProduct from "./RelatedProduct";
 
 const ProductDetail = ({ id }: { id: string }) => {
-  const [data, setData] = useState<Product | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
+  // Sản phẩm chi tiết
+  const [product, setProduct] = useState<Product | null>(null);
+  const [loadingProduct, setLoadingProduct] = useState(true);
+  const [errorProduct, setErrorProduct] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<number>(1);
 
   useEffect(() => {
@@ -20,15 +21,15 @@ const ProductDetail = ({ id }: { id: string }) => {
 
     request<Product>(`/products/${id}`)
       .then((result) => {
-        if (!ignore) setData(result);
+        if (!ignore) setProduct(result);
       })
       .catch((e: unknown) => {
         if (!ignore) {
-          setError(e instanceof Error ? e.message : "Có lỗi xảy ra");
+          setErrorProduct(e instanceof Error ? e.message : "Có lỗi xảy ra");
         }
       })
       .finally(() => {
-        if (!ignore) setLoading(false);
+        if (!ignore) setLoadingProduct(false);
       });
 
     return () => {
@@ -36,11 +37,11 @@ const ProductDetail = ({ id }: { id: string }) => {
     };
   }, [id]);
 
-  if (loading) return <div>Đang tải thông tin sản phẩm...</div>;
-  if (error) return <NotFoundPage message={error} />;
-  if (!data) return <div>Không tìm thấy sản phẩm.</div>;
+  if (loadingProduct) return <div>Đang tải thông tin sản phẩm...</div>;
+  if (errorProduct) return <NotFoundPage message={errorProduct} />;
+  if (!product) return <div>Không tìm thấy sản phẩm.</div>;
 
-  const outOfStock = data.stock === 0;
+  const outOfStock = product.stock === 0;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10">
@@ -52,15 +53,15 @@ const ProductDetail = ({ id }: { id: string }) => {
         <Link to="/products" className="hover:text-brand">
           Sản phẩm
         </Link>{" "}
-        / <span className="text-ink">{data.name}</span>
+        / <span className="text-ink">{product.name}</span>
       </nav>
 
       <section className="mt-6 grid gap-10 lg:grid-cols-2">
         <div className="relative aspect-4/5 overflow-hidden bg-surface">
           <img
             className="w-full h-full object-cover"
-            src={getImage(data.imageUrl)}
-            alt={data.name}
+            src={getImage(product.imageUrl)}
+            alt={product.name}
             onError={getImageError}
           />
           {outOfStock && (
@@ -72,18 +73,19 @@ const ProductDetail = ({ id }: { id: string }) => {
 
         <div>
           <Link
-            to={`/categories/${data.categoryId}`}
+            to={`/categories/${product.categoryId}`}
             className="text-sm text-muted hover:text-brand"
           >
-            {data.category.name}
+            {product.category.name}
           </Link>
-          <h1 className="disp mt-2 text-4xl sm:text-5xl">{data.name}</h1>
+          <h1 className="disp mt-2 text-4xl sm:text-5xl">{product.name}</h1>
           <p className="mt-4 text-3xl font-bold text-brand">
-            {formatPrice(data.price)}
+            {formatPrice(product.price)}
           </p>
           <p className="mt-1 text-sm text-muted">
-            {outOfStock ? "Hết hàng" : `Còn lại ${data.stock} sản phẩm`}
+            {outOfStock ? "Hết hàng" : `Còn lại ${product.stock} sản phẩm`}
           </p>
+          {/* Cần backend bổ sung */}
           <p className="mt-6 max-w-prose text-muted">
             Áo gió nhẹ, chắn gió tốt, gấp gọn bỏ túi. Vải phủ chống thấm nước
             nhẹ, phù hợp đi làm lẫn chạy bộ buổi sáng.
@@ -195,111 +197,7 @@ const ProductDetail = ({ id }: { id: string }) => {
       </section>
 
       {/* Cái này làm sau */}
-      <section className="mt-16">
-        <h2 className="disp text-4xl sm:text-5xl">Sản phẩm liên quan</h2>
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
-          <article>
-            <a href="#" className="group block">
-              <div className="relative aspect-4/5 overflow-hidden bg-brand">
-                <svg
-                  viewBox="0 0 100 100"
-                  className="absolute inset-x-[10%] top-[14%] w-[80%] transition-transform duration-300 group-hover:scale-105"
-                  fill="#fff"
-                  stroke="#141414"
-                  strokeWidth="1"
-                  strokeLinejoin="round"
-                  role="img"
-                  aria-label="Ảnh sản phẩm"
-                >
-                  <use href="#knit" />
-                </svg>
-              </div>
-              <h3 className="mt-3 text-sm font-medium group-hover:text-brand">
-                Áo gió thể thao AW-101
-              </h3>
-              <p className="mt-1 font-semibold text-brand">1.290.000đ</p>
-              <p className="text-xs text-muted">Còn lại 120 sản phẩm</p>
-            </a>
-          </article>
-          <article>
-            <a href="#" className="group block">
-              <div className="relative aspect-4/5 overflow-hidden bg-[#B7B7B7]">
-                <svg
-                  viewBox="0 0 100 100"
-                  className="absolute inset-x-[10%] top-[14%] w-[80%] transition-transform duration-300 group-hover:scale-105"
-                  fill="#fff"
-                  stroke="#141414"
-                  strokeWidth="1"
-                  strokeLinejoin="round"
-                  role="img"
-                  aria-label="Ảnh sản phẩm"
-                >
-                  <use href="#knit" />
-                </svg>
-                <span className="absolute left-0 top-3 bg-brand px-2 py-1 text-sm font-semibold text-white">
-                  -23%
-                </span>
-              </div>
-              <h3 className="mt-3 text-sm font-medium group-hover:text-brand">
-                Áo khoác gió gấp gọn AW-117
-              </h3>
-              <p className="mt-1 font-semibold text-brand">
-                990.000đ{" "}
-                <s className="ml-1 text-sm font-normal text-muted">
-                  1.290.000đ
-                </s>
-              </p>
-              <p className="text-xs text-muted">Còn lại 5 sản phẩm</p>
-            </a>
-          </article>
-          <article>
-            <a href="#" className="group block">
-              <div className="relative aspect-4/5 overflow-hidden bg-ink">
-                <svg
-                  viewBox="0 0 100 100"
-                  className="absolute inset-x-[10%] top-[14%] w-[80%] transition-transform duration-300 group-hover:scale-105"
-                  fill="#fff"
-                  stroke="#141414"
-                  strokeWidth="1"
-                  strokeLinejoin="round"
-                  role="img"
-                  aria-label="Ảnh sản phẩm"
-                >
-                  <use href="#knit" />
-                </svg>
-              </div>
-              <h3 className="mt-3 text-sm font-medium group-hover:text-brand">
-                Bộ quần áo nỉ Nam EW-003
-              </h3>
-              <p className="mt-1 font-semibold text-brand">1.560.000đ</p>
-              <p className="text-xs text-muted">Còn lại 64 sản phẩm</p>
-            </a>
-          </article>
-          <article>
-            <a href="#" className="group block">
-              <div className="relative aspect-4/5 overflow-hidden bg-brand">
-                <svg
-                  viewBox="0 0 100 100"
-                  className="absolute inset-x-[10%] top-[14%] w-[80%] transition-transform duration-300 group-hover:scale-105"
-                  fill="#fff"
-                  stroke="#141414"
-                  strokeWidth="1"
-                  strokeLinejoin="round"
-                  role="img"
-                  aria-label="Ảnh sản phẩm"
-                >
-                  <use href="#tee" />
-                </svg>
-              </div>
-              <h3 className="mt-3 text-sm font-medium group-hover:text-brand">
-                Áo T-shirt thể thao TS-210
-              </h3>
-              <p className="mt-1 font-semibold text-brand">450.000đ</p>
-              <p className="text-xs text-muted">Còn lại 210 sản phẩm</p>
-            </a>
-          </article>
-        </div>
-      </section>
+      <RelatedProduct categoryId={product.categoryId} excludeId={product.id} />
     </main>
   );
 };
