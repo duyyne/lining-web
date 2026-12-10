@@ -21,9 +21,9 @@ export async function request<T>(
 
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    const message = Array.isArray(body.message)
-      ? body.message.join(", ")
-      : (body.message ?? "Có lỗi xảy ra");
+    const message = Array.isArray(body?.message)
+      ? body?.message.join(", ")
+      : (body?.message ?? "Có lỗi xảy ra");
 
     throw new ApiError(response.status, message);
   }

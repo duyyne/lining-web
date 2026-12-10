@@ -1,17 +1,20 @@
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import type { Product } from "../api/types";
-import { request } from "../api/client";
+import { ApiError, request } from "../api/client";
 import { getImage, getImageError } from "../lib/image";
 import { formatPrice } from "../lib/format";
-import NotFoundPage from "../pages/NotFoundPage";
+import ErrorPage from "../pages/ErrorPage";
 import RelatedProduct from "./RelatedProduct";
+import ProductDetailSkeleton from "./skeletons/ProductDetailSkeleton";
 
 const ProductDetail = ({ id }: { id: string }) => {
   // Sản phẩm chi tiết
   const [product, setProduct] = useState<Product | null>(null);
   const [loadingProduct, setLoadingProduct] = useState(true);
-  const [errorProduct, setErrorProduct] = useState<string | null>(null);
+  const [errorProduct, setErrorProduct] = useState<Error | ApiError | null>(
+    null,
+  );
   const [quantity, setQuantity] = useState<number>(1);
 
   useEffect(() => {
@@ -25,7 +28,7 @@ const ProductDetail = ({ id }: { id: string }) => {
       })
       .catch((e: unknown) => {
         if (!ignore) {
-          setErrorProduct(e instanceof Error ? e.message : "Có lỗi xảy ra");
+          setErrorProduct(e instanceof Error ? e : new Error("Có lỗi xảy ra"));
         }
       })
       .finally(() => {
@@ -37,11 +40,12 @@ const ProductDetail = ({ id }: { id: string }) => {
     };
   }, [id]);
 
-  if (loadingProduct) return <div>Đang tải thông tin sản phẩm...</div>;
-  if (errorProduct) return <NotFoundPage message={errorProduct} />;
+  if (loadingProduct) return <ProductDetailSkeleton />;
+  if (errorProduct) return <ErrorPage error={errorProduct} />;
   if (!product) return <div>Không tìm thấy sản phẩm.</div>;
 
-  const outOfStock = product.stock === 0;
+  const outOfStock = product.stock <= 0;
+  const maxQuantity = Math.min(99, product.stock);
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10">
@@ -85,11 +89,9 @@ const ProductDetail = ({ id }: { id: string }) => {
           <p className="mt-1 text-sm text-muted">
             {outOfStock ? "Hết hàng" : `Còn lại ${product.stock} sản phẩm`}
           </p>
-          {/* Cần backend bổ sung */}
-          <p className="mt-6 max-w-prose text-muted">
-            Áo gió nhẹ, chắn gió tốt, gấp gọn bỏ túi. Vải phủ chống thấm nước
-            nhẹ, phù hợp đi làm lẫn chạy bộ buổi sáng.
-          </p>
+          {product.description && (
+            <p className="mt-6 max-w-prose text-muted">{product.description}</p>
+          )}
 
           {!outOfStock && (
             <div className="mt-8">
@@ -110,13 +112,13 @@ const ProductDetail = ({ id }: { id: string }) => {
                   id="qty"
                   type="number"
                   min="1"
-                  max="99"
+                  max={maxQuantity}
                   value={quantity}
                   onChange={(e) => {
                     const value = e.target.valueAsNumber;
 
                     if (!Number.isNaN(value)) {
-                      setQuantity(Math.min(99, Math.max(1, value)));
+                      setQuantity(Math.min(maxQuantity, Math.max(1, value)));
                     }
                   }}
                   className="w-16 border-x-2 border-line text-center font-semibold"
@@ -125,8 +127,10 @@ const ProductDetail = ({ id }: { id: string }) => {
                   type="button"
                   className="grid size-11 place-items-center text-xl hover:text-brand"
                   aria-label="Tăng số lượng"
-                  disabled={quantity >= 99}
-                  onClick={() => setQuantity((prev) => Math.min(99, prev + 1))}
+                  disabled={quantity >= maxQuantity}
+                  onClick={() =>
+                    setQuantity((prev) => Math.min(maxQuantity, prev + 1))
+                  }
                 >
                   +
                 </button>
@@ -196,7 +200,6 @@ const ProductDetail = ({ id }: { id: string }) => {
         </div>
       </section>
 
-      {/* Cái này làm sau */}
       <RelatedProduct categoryId={product.categoryId} excludeId={product.id} />
     </main>
   );
