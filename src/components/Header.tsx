@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 export const Header = () => {
   return (
     <>
@@ -6,36 +8,36 @@ export const Header = () => {
       </div>
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2">
-          <a href="#" className="disp text-4xl text-brand">
+          <Link to="/" className="disp text-4xl text-brand">
             Lining
-          </a>
+          </Link>
           <nav className="hidden items-center lg:flex" aria-label="Chính">
-            <a
-              href="#mon"
+            <Link
+              to="#mon"
               className="px-4 py-3 text-sm font-semibold uppercase hover:text-brand"
             >
               Môn thể thao
-            </a>
+            </Link>
             <div className="group relative">
-              <a
-                href="#"
+              <Link
+                to="#"
                 className="block px-4 py-3 text-sm font-semibold uppercase hover:text-brand"
               >
                 Nam
-              </a>
+              </Link>
               <div className="invisible absolute left-0 top-full z-20 grid w-140 grid-cols-4 gap-6 border border-line bg-white p-6 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                 <div>
                   <p className="mb-2 text-sm font-semibold">Giày dép</p>
                   <ul className="space-y-1 text-sm text-muted">
                     <li>
-                      <a href="#" className="hover:text-brand">
+                      <Link to="#" className="hover:text-brand">
                         Giày chạy bộ
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="#" className="hover:text-brand">
+                      <Link to="#" className="hover:text-brand">
                         Dép
-                      </a>
+                      </Link>
                     </li>
                   </ul>
                 </div>
@@ -43,19 +45,19 @@ export const Header = () => {
                   <p className="mb-2 text-sm font-semibold">Áo</p>
                   <ul className="space-y-1 text-sm text-muted">
                     <li>
-                      <a href="#" className="hover:text-brand">
+                      <Link to="#" className="hover:text-brand">
                         Áo gió
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="#" className="hover:text-brand">
+                      <Link to="#" className="hover:text-brand">
                         Áo nỉ
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="#" className="hover:text-brand">
+                      <Link to="#" className="hover:text-brand">
                         Áo thun
-                      </a>
+                      </Link>
                     </li>
                   </ul>
                 </div>
@@ -63,14 +65,14 @@ export const Header = () => {
                   <p className="mb-2 text-sm font-semibold">Quần</p>
                   <ul className="space-y-1 text-sm text-muted">
                     <li>
-                      <a href="#" className="hover:text-brand">
+                      <Link to="#" className="hover:text-brand">
                         Quần gió
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="#" className="hover:text-brand">
+                      <Link to="#" className="hover:text-brand">
                         Quần short
-                      </a>
+                      </Link>
                     </li>
                   </ul>
                 </div>
@@ -78,43 +80,43 @@ export const Header = () => {
                   <p className="mb-2 text-sm font-semibold">Phụ kiện</p>
                   <ul className="space-y-1 text-sm text-muted">
                     <li>
-                      <a href="#" className="hover:text-brand">
+                      <Link to="#" className="hover:text-brand">
                         Mũ
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="#" className="hover:text-brand">
+                      <Link to="#" className="hover:text-brand">
                         Balo
-                      </a>
+                      </Link>
                     </li>
                   </ul>
                 </div>
               </div>
             </div>
-            <a
-              href="#"
+            <Link
+              to="#"
               className="px-4 py-3 text-sm font-semibold uppercase hover:text-brand"
             >
               Nữ
-            </a>
-            <a
-              href="#"
+            </Link>
+            <Link
+              to="#"
               className="px-4 py-3 text-sm font-semibold uppercase hover:text-brand"
             >
               Young
-            </a>
-            <a
-              href="#bst"
+            </Link>
+            <Link
+              to="#bst"
               className="px-4 py-3 text-sm font-semibold uppercase hover:text-brand"
             >
               New arrivals
-            </a>
-            <a
-              href="#outlet"
+            </Link>
+            <Link
+              to="#outlet"
               className="px-4 py-3 text-sm font-semibold uppercase text-brand"
             >
               Outlet
-            </a>
+            </Link>
           </nav>
           <div className="flex items-center">
             <button
@@ -134,7 +136,8 @@ export const Header = () => {
                 <path d="m20 20-4-4" />
               </svg>
             </button>
-            <button
+            <Link
+              to={"/login"}
               className="grid size-11 place-items-center"
               aria-label="Tài khoản"
             >
@@ -150,7 +153,7 @@ export const Header = () => {
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21a8 8 0 0 1 16 0" />
               </svg>
-            </button>
+            </Link>
             <button
               className="relative grid size-11 place-items-center"
               aria-label="Giỏ hàng, 2 sản phẩm"
